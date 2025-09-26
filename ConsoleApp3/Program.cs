@@ -47,3 +47,24 @@ if (toDelete != null)
 // Фильтрация менеджеров
 List<Employee> CompManagers = Company.FindAll(x => x.Position == "Менеджер");
 Show(CompManagers, "Менеджеры компании");
+
+// Сортировка по зарплате
+Company.Sort(CompareSalary);
+Show(Company, "Сортировка по зарплате");
+
+// Сортировка по ФИО
+Company.Sort(CompareFIO);
+Show(Company, "Сортировка по ФИО");
+
+// Методы сравнения
+static int CompareSalary(Employee e1, Employee e2)
+{
+    if (e1.Salary < e2.Salary) return -1;
+    if (e1.Salary == e2.Salary) return 0;
+    return 1;
+}
+
+static int CompareFIO(Employee e1, Employee e2)
+{
+    return e1.FIO.CompareTo(e2.FIO);
+}
